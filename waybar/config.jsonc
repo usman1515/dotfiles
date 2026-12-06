@@ -1,12 +1,13 @@
 // -*- mode: jsonc -*-
-@import "mocha.css"
+// @import "mocha.css"
+// @import "style.css"
 
 {
     "layer": "top", // Waybar at top layer
     "position": "top", // Waybar position (top|bottom|left|right)
-    "height": 30, // Waybar height (to be removed for auto height)
+    "height": 35, // Waybar height (to be removed for auto height)
     // "width": 1280, // Waybar width
-    "spacing": 4, // Gaps between modules (4px)
+    "spacing": 3, // Gaps between modules (4px)
     // Choose the order of the modules
     "modules-left": [
         "sway/workspaces"
@@ -19,10 +20,10 @@
     "modules-right": [
         "sway/mode",
         "sway/scratchpad",
-        "mpd",
-        "custom/media",
+        // "mpd",
+        // "custom/media",
         // "idle_inhibitor",
-        "keyboard-state",
+        // "keyboard-state",
         "pulseaudio",
         "network",
         // "power-profiles-daemon",
@@ -30,14 +31,15 @@
         "memory",
         // "sway/language",
         "disk",
-        "group/storage",
+        // "group/storage",
         "temperature",
         "backlight",
         "battery",
         "tray",
-        "clock",
-        "custom/power"
+        "clock"
+        // "custom/power"
     ],
+
     // Modules configuration
     "sway/workspaces": {
         "disable-scroll": true,
@@ -45,11 +47,16 @@
         "warp-on-scroll": false,
         "format": "{name}: {icon}",
         "format-icons": {
-            // "1": "",
-            // "2": "",
-            // "3": "",
-            // "4": "",
-            // "5": "",
+            "1": "",
+            "2": "",
+            "3": "",
+            "4": "",
+            "5": "",
+            // "6": "",
+            // "7": "",
+            // "8": "",
+            // "9": "",
+            "10": "",
             "urgent": "",
             "focused": "",
             "default": ""
@@ -63,6 +70,7 @@
             "deactivated": ""
         }
     },
+
     "keyboard-state": {
         "numlock": true,
         "capslock": true,
@@ -72,6 +80,7 @@
             "unlocked": ""
         }
     },
+
     "pulseaudio": {
         // "scroll-step": 1, // %, can be a float
         "format": "{volume}% {icon} {format_source}",
@@ -91,6 +100,7 @@
         },
         "on-click": "pavucontrol"
     },
+
     "network": {
         // "interface": "wlp2*", // (Optional) To force the use of this interface
         "format-wifi": "{essid} ({signalStrength}%) ",
@@ -100,6 +110,7 @@
         "format-disconnected": "Disconnected ⚠",
         "format-alt": "{ifname}: {ipaddr}/{cidr}"
     },
+
     "power-profiles-daemon": {
         "format": "{icon}",
         "tooltip-format": "Power profile: {profile}\nDriver: {driver}",
@@ -111,13 +122,16 @@
             "power-saver": ""
         }
     },
+
     "cpu": {
         "format": "{usage}% ",
         "tooltip": false
     },
+
     "memory": {
         "format": "{}% "
     },
+
     "disk": {
         "interval": 16,
         "format": " {percentage_used}%",
@@ -129,6 +143,7 @@
             "critical": 95
         }
     },
+
     "group/storage": {
         "orientation": "horizontal",
         "drawer": {
@@ -139,6 +154,7 @@
         },
         "modules": ["memory#ram", "memory#swap", "disk"]
     },
+
     "temperature": {
         "critical-threshold": 80,
         "interval": 4,
@@ -147,12 +163,14 @@
         "format-icons": ["", "", "", "", ""],
         "tooltip": false
     },
+
     "backlight": {
         "device": "intel_backlight",
         "format": "{icon} {percent}%",
         "format-icons": ["󱩎", "󱩑", "󱩓", "󱩕", "󰛨"],
         "scroll-step": 5
     },
+
     "battery": {
         "states": {
             // "good": 95,
@@ -168,9 +186,11 @@
         // "format-full": "",
         "format-icons": ["", "", "", "", ""]
     },
+
     "battery#bat2": {
         "bat": "BAT2"
     },
+
     "tray": {
         // "icon-size": 21,
         "spacing": 10,
@@ -179,6 +199,7 @@
         //   "TelegramDesktop": "$HOME/.local/share/icons/hicolor/16x16/apps/telegram.png"
         // }
     },
+
     "clock": {
         "interval": 1,
         "format": " {:%H:%M:%S  %d.%m.%y}",
@@ -198,21 +219,24 @@
         },
         "on-click": "chromium --app=https://calendar.google.com & aplay ~/.config/sounds/interact.wav"
     },
+
     "custom/power": {
         "format" : "⏻ ",
-		"tooltip": false,
-		"menu": "on-click",
-		"menu-file": "$HOME/.config/waybar/power_menu.xml", // Menu file in resources folder
-		"menu-actions": {
-			"shutdown": "shutdown",
-			"reboot": "reboot",
-			"suspend": "systemctl suspend",
-			"hibernate": "systemctl hibernate"
-		}
+        "tooltip": false,
+        "menu": "on-click",
+        "menu-file": "$HOME/.config/waybar/power_menu.xml", // Menu file in resources folder
+        "menu-actions": {
+            "shutdown": "shutdown",
+            "reboot": "reboot",
+            "suspend": "systemctl suspend",
+            "hibernate": "systemctl hibernate"
+        }
     },
+
     "sway/mode": {
         "format": "<span style=\"italic\">{}</span>"
     },
+
     "sway/scratchpad": {
         "format": "{icon} {count}",
         "show-empty": false,
@@ -220,6 +244,7 @@
         "tooltip": true,
         "tooltip-format": "{app}: {title}"
     },
+
     "mpd": {
         "format": "{stateIcon} {consumeIcon}{randomIcon}{repeatIcon}{singleIcon}{artist} - {album} - {title} ({elapsedTime:%M:%S}/{totalTime:%M:%S}) ⸨{songPosition}|{queueLength}⸩ {volume}% ",
         "format-disconnected": "Disconnected ",
@@ -246,6 +271,7 @@
         "tooltip-format": "MPD (connected)",
         "tooltip-format-disconnected": "MPD (disconnected)"
     },
+
     "custom/media": {
         "format": "{icon} {text}",
         "return-type": "json",
