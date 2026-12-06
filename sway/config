@@ -10,14 +10,25 @@
 # set mod key. Use Mod1 for Alt.
 set $mod Mod4
 
-# terminal
-set $term alacritty
-bindsym $mod+Return exec --no-startup-id $term
+# Your preferred terminal emulator
+set $term kitty
 
-# rofi-wayland
+# Your preferred application launcher: rofi-wayland
 set $rofi_cmd rofi -terminal '$term'
+# Shows a combined list of the applications with desktop files and
 set $menu $rofi_cmd -show combi -combi-modes drun#run -modes combi
-bindsym $mod+d exec $menu
+
+# Your preferred status bar: waybar
+# bar {
+#     swaybar_command waybar
+# }
+# exec --no-startup-id waybar
+
+# start variety wallpaper manager in sway only
+exec --no-startup-id variety
+
+# start dunst notification daemon
+exec --no-startup-id dunst
 
 # flameshot
 # better lock screen
@@ -25,15 +36,18 @@ bindsym $mod+d exec $menu
 # media player controls
 # change keyboard language
 
+# Input configuration
+# You can get the names of your inputs by running: swaymsg -t get_inputs
+
 # synaptics touchPad
-
-input "2:14:SynPS/2_Synaptics_TouchPad" {
-    dwt enabled
-    tap enabled
-    natural_scroll enabled
-    middle_emulation enabled
+# input "2:14:SynPS/2_Synaptics_TouchPad" {
+input "type:touchpad" {
+    dwt enabled               # Disable touchpad while typing
+    tap enabled               # Enable tap-to-click (1-finger left, 2-finger right, 3-finger middle)
+    # tap_button_map lrm        # Map 1/2/3 finger taps to Left/Right/Middle click
+    natural_scroll enabled    # Invert scroll direction ("content follows fingers")
+    middle_emulation enabled  # Emulate middle-click by pressing left + right together
 }
-
 # ---------- window manipulation
 
 # home row direction keys, like vim
@@ -41,9 +55,6 @@ set $left h
 set $down j
 set $up k
 set $right l
-
-# kill focused window
-bindsym $mod+q kill
 
 # move your focus around
 bindsym $mod+$left focus left
@@ -68,11 +79,6 @@ bindsym $mod+Shift+Left move left
 bindsym $mod+Shift+Down move down
 bindsym $mod+Shift+Up move up
 bindsym $mod+Shift+Right move right
-
-# split orientation
-
-# You can "split" the current object of your focus with $mod+b or $mod+v, for horizontal and
-# vertical splits respectively.
 
 # split in horizontal orientation
 bindsym $mod+b splith
@@ -103,10 +109,26 @@ bindsym $mod+a focus parent
 # mouse button for dragging.
 floating_modifier $mod normal
 
-# move focused window to scratchpad
+# Start a terminal
+bindsym $mod+Return exec $term
+
+# Kill focused window
+bindsym $mod+q kill
+
+# Start your launcher
+bindsym $mod+d exec $menu
+
+# Reload the configuration file
+bindsym $mod+Shift+c reload
+
+# exit sway
+bindsym $mod+Shift+e exec swaynag -t warning -m 'You pressed the exit shortcut. Do you really want to exit sway? This will end your Wayland session.' -B 'Yes, exit sway' 'swaymsg exit'
+
+# Move the currently focused window to the scratchpad
 bindsym $mod+Shift+minus move scratchpad
 
-# show scratchpad window
+# Show the next scratchpad window or hide the focused scratchpad window.
+# If there are multiple scratchpad windows, this command cycles through them.
 bindsym $mod+minus scratchpad show
 
 # resize window
@@ -189,38 +211,29 @@ bindsym $mod+Shift+8 move container to workspace number $ws8
 bindsym $mod+Shift+9 move container to workspace number $ws9
 bindsym $mod+Shift+0 move container to workspace number $ws10
 
-# reload sway config
-bindsym $mod+Shift+c reload
-
-# restart sway
-bindsym $mod+Shift+r restart
-
-# exit sway
-bindsym $mod+Shift+e exec swaynag -t warning -m 'You pressed the exit shortcut. Do you really want to exit sway? This will end your Wayland session.' -B 'Yes, exit sway' 'swaymsg exit'
-
 # ---------- assign workspaces to monitors
 # use wdisplays instead of arandr
 # You can get the names of your outputs by running: swaymsg -t get_outputs
 
 # assign name to each monitor
-set $monitor1 HDMI-A-1
-set $monitor2 eDP-1
+set $monitor1 eDP-1
+set $monitor2 DP-7
 
 # ---------- Setup monitor display layout (arandr)
-output $monitor1 resolution 1920x1080 position 0 0
-output $monitor2 resolution 1920x1080 position 1920 0
+output $monitor1 resolution 1920x1200 position 3840 0
+output $monitor2 resolution 1920x1080 position 5760 0
 
 # can specify multiple outputs to a workspace
-workspace $ws1 output $monitor1
-workspace $ws2 output $monitor1
+workspace $ws1 output $monitor2
+workspace $ws2 output $monitor2
 workspace $ws3 output $monitor1
-workspace $ws4 output $monitor1
+workspace $ws4 output $monitor2
 workspace $ws5 output $monitor1
-workspace $ws6 output $monitor1
-workspace $ws7 output $monitor1
-workspace $ws8 output $monitor2
-workspace $ws9 output $monitor2
-workspace $ws10 output $monitor2
+workspace $ws6 output $monitor2
+workspace $ws7 output $monitor2
+workspace $ws8 output $monitor1
+workspace $ws9 output $monitor1
+workspace $ws10 output $monitor1
 
 # ---------- assign programs to workspaces
 
@@ -228,33 +241,31 @@ workspace $ws10 output $monitor2
 # This will print a long JSON tree of all windows.
 # Search for the name of your program (e.g., "Chromium") and look for the "app_id" field.
 
-# workspace 1 - server
-assign [app_id="Com.cisco.secureclient.gui"] $ws1
+# workspace 1 - coding
 assign [app_id="Vivado"] $ws1
 
 # workspace 2 - coding
-assign [class="VSCodium"] $ws2
+assign [class="com.vscodium.codium"] $ws1
 
 # workspace 3 - email and chat clients
-assign [app_id="net.thunderbird.Thunderbird"] $ws3
-assign [class="Slack"] $ws3
+assign [app_id="org.mozilla.thunderbird_esr"] $ws3
+assign [app_id="pumble-desktop"] $ws3
+assign [app_id="com.ktechpit.whatsie"] $ws3
 
 # workspace 4 - internet browsers
-assign [class="Chromium-browser"] $ws4
 assign [app_id="org.mozilla.firefox"] $ws4
-assign [app_id="librewolf"] $ws4
+assign [app_id="app.zen_browser.zen" ] $ws4
 
 # workspace 5 - files
-assign [app_id="nemo"] $ws5
-assign [app_id="thunar"] $ws5
+assign [app_id="org.kde.dolphin"] $ws5
 
 # workspace 6
 # workspace 7
 # workspace 8
 # workspace 9
-assign [app_id="org.keepassxc.KeePassXC"] $ws9
 
 # workspace 10
+assign [app_id="spotify"] $ws10
 
 # ==================== Startup / Autolaunch Programs
 
@@ -263,9 +274,9 @@ assign [app_id="org.keepassxc.KeePassXC"] $ws9
 # before your computer goes to sleep.
 
 exec swayidle -w \
-        timeout 300 'swaylock -f -c 000000' \
+        timeout 300 'swaylock -f -c 1e1e2e' \
         timeout 600 'swaymsg "output * power off"' resume 'swaymsg "output * power on"' \
-        before-sleep 'swaylock -f -c 000000'
+        before-sleep 'swaylock -f -c 1e1e2e'
 
 # Use pactl to adjust volume in Pipewire
 bindsym XF86AudioRaiseVolume exec --no-startup-id pactl set-sink-volume @DEFAULT_SINK@ +5%
@@ -281,15 +292,19 @@ bindsym XF86AudioMicMute exec --no-startup-id pactl set-source-mute @DEFAULT_SOU
 
 # ---------- programs
 # emails and chats
-exec --no-startup-id thunderbird
+exec flatpak run org.mozilla.thunderbird_esr
+exec --no-startup-id pumble-desktop
 
 # browsers
-exec --no-startup-id firefox
+# exec flatpak run org.mozilla.firefox
+exec flatpak run app.zen_browser.zen
 
 # text editors
-exec --no-startup-id VSCodium
+exec flatpak run com.vscodium.codium
 
 # others
+exec flatpak run com.ktechpit.whatsie
+exec flatpak run com.spotify.Client
 
 # ---------- scripts
 
@@ -297,8 +312,8 @@ exec --no-startup-id VSCodium
 # INFO: Link: https://github.com/orangci/walls-catppuccin-mocha.git
 
 # Set a different wallpaper for each monitor
-exec swaybg -o HDMI-A-1 -i ~/wallpapers-catppuccin/bunnies-road.png -m fill
-exec swaybg -o eDP-1 -i ~/wallpapers-catppuccin/cabin-3.png -m fill
+# exec swaybg -o DP-7 -i ~/wallpapers-catppuccin/bunnies-road.png -m fill
+# exec swaybg -o eDP-1 -i ~/wallpapers-catppuccin/cabin-3.png -m fill
 
 # ==================== Window Outlines
 # set gap# set gaps
@@ -318,52 +333,78 @@ title_align center
 # smart borders
 smart_borders off
 
-# set window borders
-default_border pixel 3
+# enable title bar + 3px border on all new tiling windows
+default_border normal 3
+
+# also show title bar + 3px border on floating windows
+default_floating_border normal 3
+
 hide_edge_borders none
 
-# set window title
-# for_window [class="^.*"] border normal
+# Add vertical padding inside the title bar (default is 4)
+titlebar_padding 6 4
+
+# Show application icons in title bars (Sway 1.9+)
+for_window [app_id="^.*"] title_format "  %title"
 
 # ==================== Fonts
 # Set the font for all window titles
-font pango:CaskaydiaCove Nerd Font Mono 8
+font pango:CaskaydiaCove Nerd Font Mono Bold 10
+# font pango:FiraCode Nerd Font Mono 10
+# font pango:JetBrainsMonoNL Nerd Font Mono 10
 
 # ==================== Colorschemes
 # transparency colors
 # Link: https://gist.github.com/lopspower/03fb1cc0ac9f32ef38f4
 
-set $transpareny_100    #ff
-set $transpareny_90     #e6
-set $transpareny_80     #cc
-set $transpareny_70     #b3
-set $transpareny_60     #99
-set $transpareny_50     #80
-set $transpareny_40     #66
-set $transpareny_30     #4d
-set $transpareny_20     #33
-set $transpareny_10     #1a
-set $transpareny_0      #00
+# set $transpareny_100    #ff
+# set $transpareny_90     #e6
+# set $transpareny_80     #cc
+# set $transpareny_70     #b3
+# set $transpareny_60     #99
+# set $transpareny_50     #80
+# set $transpareny_40     #66
+# set $transpareny_30     #4d
+# set $transpareny_20     #33
+# set $transpareny_10     #1a
+# set $transpareny_0      #00
 
-# colors
-# set $rosewater #f5e0dc
-set $color1 #6272A4
-set $color2 #F8F8F2
-set $color3 #44475A
-set $color4 #282A36
-set $color5 #BFBFBF
-set $color6 #FF5555
+# Catppuccin Mocha
+set $rosewater #f5e0dc
+set $flamingo  #f2cdcd
+set $pink      #f5c2e7
+set $mauve     #cba6f7
+set $red       #f38ba8
+set $maroon    #eba0ac
+set $peach     #fab387
+set $yellow    #f9e2af
+set $green     #a6e3a1
+set $teal      #94e2d5
+set $sky       #89dceb
+set $sapphire  #74c7ec
+set $blue      #89b4fa
+set $lavender  #b4befe
+set $text      #cdd6f4
+set $subtext1  #bac2de
+set $subtext0  #a6adc8
+set $overlay2  #9399b2
+set $overlay1  #7f849c
+set $overlay0  #6c7086
+set $surface2  #585b70
+set $surface1  #45475a
+set $surface0  #313244
+set $base      #1e1e2e
+set $mantle    #181825
+set $crust     #11111b
 
-# Concatenate the two color values to create transparent colors
-# set $combined_rosewater $rosewater$transpareny_10
-
-# class                 border  bground text    indicator child_border
-client.focused          $color1 $color1 $color2 $color1   $color1
-client.focused_inactive $color3 $color3 $color2 $color3   $color3
-client.unfocused        $color4 $color4 $color5 $color4   $color4
-client.urgent           $color3 $color6 $color2 $color6   $color6
-client.placeholder      $color4 $color4 $color2 $color4   $color4
-client.background       $color2
+# target                 title     bg        text      indicator  border
+# client.focused           $sapphire $sapphire $base     $rosewater $sapphire
+client.focused           $lavender $lavender $base     $rosewater $lavender
+client.focused_inactive  $overlay0 $base     $text     $rosewater $overlay0
+client.unfocused         $overlay0 $base     $text     $rosewater $overlay0
+client.urgent            $peach    $base     $peach    $overlay0  $peach
+client.placeholder       $overlay0 $base     $text     $overlay0  $overlay0
+client.background        $base
 
 
 
