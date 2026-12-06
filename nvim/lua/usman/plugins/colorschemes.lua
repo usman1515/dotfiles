@@ -1,9 +1,25 @@
--- To switch colorscheme: uncomment the one you want and comment out the active one.
--- Then restart Neovim.
+vim.pack.add({
+    "https://github.com/bluz71/vim-nightfly-colors",
+    "https://github.com/folke/tokyonight.nvim",
+    "https://github.com/bluz71/vim-moonfly-colors",
+    "https://github.com/ellisonleao/gruvbox.nvim",
+    "https://github.com/EdenEast/nightfox.nvim",
+    { src = "https://github.com/catppuccin/nvim", name = "catppuccin" },
+})
 
--- INFO: colorscheme: vim-nightfly-colors
-vim.pack.add({ "https://github.com/bluz71/vim-nightfly-colors" })
-local ok = pcall(function()
+-- INFO: config - vim-nightfly-colors
+-- Shared window separator characters (optional)
+vim.opt.fillchars = {
+    horiz = "━",
+    horizup = "┻",
+    horizdown = "┳",
+    vert = "┃",
+    vertleft = "┫",
+    vertright = "┣",
+    verthoriz = "╋",
+}
+
+pcall(function()
     vim.g.nightflyCursorColor = true
     vim.g.nightflyItalics = true
     vim.g.nightflyNormalFloat = false
@@ -12,52 +28,10 @@ local ok = pcall(function()
     vim.g.nightflyUndercurls = true
     vim.g.nightflyVirtualTextColor = true
     vim.g.nightflyWinSeparator = 2
-    vim.opt.fillchars = {
-        horiz = '━', horizup = '┻', horizdown = '┳',
-        vert = '┃', vertleft = '┫', vertright = '┣', verthoriz = '╋',
-    }
-    -- vim.cmd("colorscheme nightfly")
 end)
-if not ok then
-    vim.notify("nightfly not ready yet — restart Neovim after install", vim.log.levels.WARN)
-end
 
--- INFO: colorscheme: tokyonight
-vim.pack.add({ "https://github.com/folke/tokyonight.nvim" })
-require("tokyonight").setup({
-    -- style = "storm",
-    style = "night",
-    -- style = "moon",
-    -- style = "day",
-    transparent = false,
-    styles = {
-        sidebars = "transparent",
-        floats = "transparent",
-    },
-    on_highlights = function(hl, c)
-        local prompt = "#2d3149"
-        hl.TelescopeNormal = { bg = c.bg_dark, fg = c.fg_dark }
-        hl.TelescopeBorder = { bg = c.bg_dark, fg = c.bg_dark }
-        hl.TelescopePromptNormal = { bg = prompt }
-        hl.TelescopePromptBorder = { bg = prompt, fg = prompt }
-        hl.TelescopePromptTitle = { bg = prompt, fg = prompt }
-        hl.TelescopePreviewTitle = { bg = c.bg_dark, fg = c.bg_dark }
-        hl.TelescopeResultsTitle = { bg = c.bg_dark, fg = c.bg_dark }
-    end,
-})
-local ok = pcall(function()
-    -- vim.cmd("colorscheme tokyonight-storm")
-    -- vim.cmd("colorscheme tokyonight-night")
-    -- vim.cmd("colorscheme tokyonight-moon")
-    -- vim.cmd("colorscheme tokyonight-day")
-end)
-if not ok then
-    vim.notify("tokyonight not ready yet — restart Neovim after install", vim.log.levels.WARN)
-end
-
--- INFO: colorscheme: vim-moonfly-colors
-vim.pack.add({ "https://github.com/bluz71/vim-moonfly-colors" })
-local ok = pcall(function()
+-- INFO: config - vim-moonfly-colors
+pcall(function()
     vim.g.moonflyCursorColor = true
     vim.g.moonflyItalics = true
     vim.g.moonflyNormalFloat = false
@@ -66,19 +40,32 @@ local ok = pcall(function()
     vim.g.moonflyUndercurls = true
     vim.g.moonflyVirtualTextColor = true
     vim.g.moonflyWinSeparator = 2
-    vim.opt.fillchars = {
-        horiz = '━', horizup = '┻', horizdown = '┳',
-        vert = '┃', vertleft = '┫', vertright = '┣', verthoriz = '╋',
-    }
-    -- vim.cmd("colorscheme moonfly")
 end)
-if not ok then
-    vim.notify("moonfly not ready yet — restart Neovim after install", vim.log.levels.WARN)
-end
 
--- INFO: colorscheme: gruvbox
-vim.pack.add({ "https://github.com/ellisonleao/gruvbox.nvim" })
-local ok = pcall(function()
+-- INFO: config - tokyonight
+pcall(function()
+    require("tokyonight").setup({
+        style = "night", -- "storm" | "night" | "moon" | "day"
+        transparent = false,
+        styles = {
+            sidebars = "transparent",
+            floats = "transparent",
+        },
+        on_highlights = function(hl, c)
+            local prompt = "#2d3149"
+            hl.TelescopeNormal = { bg = c.bg_dark, fg = c.fg_dark }
+            hl.TelescopeBorder = { bg = c.bg_dark, fg = c.bg_dark }
+            hl.TelescopePromptNormal = { bg = prompt }
+            hl.TelescopePromptBorder = { bg = prompt, fg = prompt }
+            hl.TelescopePromptTitle = { bg = prompt, fg = prompt }
+            hl.TelescopePreviewTitle = { bg = c.bg_dark, fg = c.bg_dark }
+            hl.TelescopeResultsTitle = { bg = c.bg_dark, fg = c.bg_dark }
+        end,
+    })
+end)
+
+-- INFO: config - gruvbox
+pcall(function()
     require("gruvbox").setup({
         terminal_colors = true,
         undercurl = true,
@@ -96,60 +83,44 @@ local ok = pcall(function()
         invert_signs = false,
         invert_tabline = true,
         inverse = true,
-        contrast = "", -- keep empty so dark0 is used (not "hard"/"soft")
+        contrast = "",
         palette_overrides = {
-            dark0 = "#1c1c1c", -- retrobox default background
+            dark0 = "#1c1c1c",
         },
         overrides = {},
         dim_inactive = false,
         transparent_mode = false,
     })
-    -- vim.o.background = "dark"
-    -- vim.cmd.colorscheme("gruvbox")
 end)
-if not ok then
-    vim.notify("gruvbox not ready yet — restart Neovim after install", vim.log.levels.WARN)
-end
 
--- INFO: colorscheme: nightfox
-vim.pack.add({ "https://github.com/EdenEast/nightfox.nvim" })
-local ok = pcall(function()
-    -- vim.cmd("colorscheme dayfox")   -- light
-    -- vim.cmd("colorscheme dawnfox")  -- light
-    -- vim.cmd("colorscheme nightfox") -- dark
-    -- vim.cmd("colorscheme duskfox")  -- dark
-    -- vim.cmd("colorscheme nordfox")  -- dark
-    -- vim.cmd("colorscheme terafox")  -- dark
-    -- vim.cmd("colorscheme carbonfox")    -- dark
+-- INFO: config - nightfox
+pcall(function()
+    require("nightfox").setup({})
 end)
-if not ok then
-    vim.notify("nightfox not ready yet — restart Neovim after install", vim.log.levels.WARN)
-end
 
--- INFO: colorscheme: catppuccin
-vim.pack.add({ { src = "https://github.com/catppuccin/nvim", name = "catppuccin" } })
-local ok = pcall(function()
+-- INFO: config - catppuccin
+pcall(function()
     require("catppuccin").setup({
-        flavour = "auto",       -- latte, frappe, macchiato, mocha
-        background = {          -- :h background
+        flavour = "auto",
+        background = {
             light = "latte",
             dark = "mocha",
         },
-        transparent_background = false, -- disables setting the background color.
+        transparent_background = false,
         float = {
-            transparent = true, -- enable transparent floating windows
-            solid = false, -- use solid styling for floating windows, see |winborder|
+            transparent = true,
+            solid = false,
         },
-        term_colors = false, -- sets terminal colors (e.g. `g:terminal_color_0`)
+        term_colors = false,
         dim_inactive = {
-            enabled = true, -- dims the background color of inactive window
+            enabled = true,
             shade = "dark",
-            percentage = 0.15, -- percentage of the shade to apply to the inactive window
+            percentage = 0.15,
         },
-        no_italic = false, -- Force no italic
-        no_bold = false, -- Force no bold
-        no_underline = false, -- Force no underline
-        styles = { -- Handles the styles of general hi groups (see `:h highlight-args`):
+        no_italic = false,
+        no_bold = false,
+        no_underline = false,
+        styles = {
             comments = {},
             conditionals = { "italic" },
             loops = {},
@@ -162,9 +133,8 @@ local ok = pcall(function()
             properties = {},
             types = {},
             operators = {},
-            -- miscs = {}, -- Uncomment to turn off hard-coded styles
         },
-        lsp_styles = { -- Handles the style of specific lsp hl groups (see `:h lsp-highlight`).
+        lsp_styles = {
             virtual_text = {
                 errors = { "italic" },
                 hints = { "italic" },
@@ -185,7 +155,7 @@ local ok = pcall(function()
         },
         color_overrides = {},
         custom_highlights = {},
-        auto_integrations = true, -- auto-enables integrations for installed plugins
+        auto_integrations = true,
         integrations = {
             cmp = true,
             gitsigns = true,
@@ -197,12 +167,22 @@ local ok = pcall(function()
             },
         },
     })
-    -- vim.cmd.colorscheme("catppuccin-latte")
-    -- vim.cmd.colorscheme("catppuccin-frappe")
-    -- vim.cmd("catppuccin-macchiato")
-    vim.cmd.colorscheme("catppuccin-mocha")
 end)
-if not ok then
-    vim.notify("catppuccin not ready yet — restart Neovim after install", vim.log.levels.WARN)
+
+-- INFO: available colorschemes. enable only one
+local active_theme = "gruvbox"
+
+-- nightfly, moonfly
+-- tokyonight-night, tokyonight-storm, tokyonight-moon, tokyonight-day
+-- gruvbox
+-- nightfox, duskfox, nordfox, terafox, carbonfox, dayfox, dawnfox
+-- catppuccin-mocha, catppuccin-macchiato, catppuccin-frappe, catppuccin-latte
+
+local applied = pcall(vim.cmd.colorscheme, active_theme)
+if not applied then
+    vim.notify(
+        ("Theme '%s' not ready yet — restart Neovim after install"):format(active_theme),
+        vim.log.levels.WARN
+    )
 end
 
