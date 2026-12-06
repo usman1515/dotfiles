@@ -19,6 +19,14 @@ vim.keymap.set("i", "jk", "<ESC>", { desc = "Exit insert mode with jk" })
 -- open netrw in split in tree view
 -- vim.keymap.set("n", "<leader>e", ":25Lex<CR>", {desc = "Toggle NetRW tree view"})
 
+-- -- Current Buffer Navigation: jk
+-- vim.keymap.set("n", "j", "jzz", {desc = "Go to Lower Window and center page"})
+-- vim.keymap.set("n", "k", "kzz", {desc = "Go to Upper Window and center page"})
+--
+-- -- Current Buffer Navigation: arrow keys
+-- vim.keymap.set("n", "<Down>", "<Down>zz", {desc = "Navigate Down and center page"})
+-- vim.keymap.set("n", "<Up>", "<Up>zz", {desc = "Navigate Up and center page"})
+
 -- tmux/vim Pane Navigation: Ctrl + hjkl (cross navigation)
 vim.keymap.set("n", "<C-h>", "<C-w>h", {desc = "Go to Left Window"})
 vim.keymap.set("n", "<C-j>", "<C-w>j", {desc = "Go to Lower Window"})
@@ -61,10 +69,6 @@ vim.keymap.set("n", "<leader>nh", ":nohl<CR>", {desc = "Clear search highlights"
 
 vim.keymap.set("n", "n", "nzzzv", {desc = "Search next item and centre page view"})
 vim.keymap.set("n", "N", "Nzzzv", {desc = "Search prev item and centre page view"})
-
--- Increment/Decrement numbers
-vim.keymap.set("n", "<leader>+", "<C-a>", {desc = "Increment number"})
-vim.keymap.set("n", "<leader>-", "<C-x>", {desc = "Decrement number"})
 
 -- remove trailing spaces (needs plugin mini.trailspace)
 vim.keymap.set("n", "<leader>tt", ":lua MiniTrailspace.trim()<CR>", {desc = "Trim trailing spaces"})
