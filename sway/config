@@ -1,0 +1,412 @@
+# Default config for sway
+#
+# Copy this to ~/.config/sway/config and edit it to your liking.
+#
+# Read `man 5 sway` for a complete reference.
+
+# ==================== Keybindings
+
+# ---------- launching programs
+# set mod key. Use Mod1 for Alt.
+set $mod Mod4
+
+# Your preferred terminal emulator
+set $term kitty
+
+# Your preferred application launcher: rofi-wayland
+set $rofi_cmd rofi -terminal '$term'
+# Shows a combined list of the applications with desktop files and
+set $menu $rofi_cmd -show combi -combi-modes drun#run -modes combi
+
+# Your preferred status bar: waybar
+# bar {
+#     swaybar_command waybar
+# }
+# exec --no-startup-id waybar
+
+# start variety wallpaper manager in sway only
+exec --no-startup-id variety
+
+# start dunst notification daemon
+exec --no-startup-id dunst
+
+# flameshot
+# better lock screen
+# rob control
+# media player controls
+# change keyboard language
+
+# Input configuration
+# You can get the names of your inputs by running: swaymsg -t get_inputs
+
+# synaptics touchPad
+# input "2:14:SynPS/2_Synaptics_TouchPad" {
+input "type:touchpad" {
+    dwt enabled               # Disable touchpad while typing
+    tap enabled               # Enable tap-to-click (1-finger left, 2-finger right, 3-finger middle)
+    # tap_button_map lrm        # Map 1/2/3 finger taps to Left/Right/Middle click
+    natural_scroll enabled    # Invert scroll direction ("content follows fingers")
+    middle_emulation enabled  # Emulate middle-click by pressing left + right together
+}
+# ---------- window manipulation
+
+# home row direction keys, like vim
+set $left h
+set $down j
+set $up k
+set $right l
+
+# move your focus around
+bindsym $mod+$left focus left
+bindsym $mod+$down focus down
+bindsym $mod+$up focus up
+bindsym $mod+$right focus right
+
+# or use $mod+[up|down|left|right]
+bindsym $mod+Left focus left
+bindsym $mod+Down focus down
+bindsym $mod+Up focus up
+bindsym $mod+Right focus right
+
+# move the focused window with the same, but add Shift
+bindsym $mod+Shift+$left move left
+bindsym $mod+Shift+$down move down
+bindsym $mod+Shift+$up move up
+bindsym $mod+Shift+$right move right
+
+# alternatively, you can use the cursor keys:
+bindsym $mod+Shift+Left move left
+bindsym $mod+Shift+Down move down
+bindsym $mod+Shift+Up move up
+bindsym $mod+Shift+Right move right
+
+# split in horizontal orientation
+bindsym $mod+b splith
+# split in vertical orientation
+bindsym $mod+v splitv
+
+# enter fullscreen mode for the focused container
+bindsym $mod+f fullscreen
+
+# change container layout (stacked, tabbed, toggle split)
+bindsym $mod+s layout stacking
+bindsym $mod+w layout tabbed
+bindsym $mod+e layout toggle split
+
+# toggle tiling / floating
+bindsym $mod+space focus mode_toggle
+
+# change focus between tiling / floating windows
+bindsym $mod+Shift+space floating toggle
+
+# focus the parent container
+bindsym $mod+a focus parent
+
+# Drag floating windows by holding down $mod and left mouse button.
+# Resize them with right mouse button + $mod.
+# Despite the name, also works for non-floating windows.
+# Change normal to inverse to use left mouse button for resizing and right
+# mouse button for dragging.
+floating_modifier $mod normal
+
+# Start a terminal
+bindsym $mod+Return exec $term
+
+# Kill focused window
+bindsym $mod+q kill
+
+# Start your launcher
+bindsym $mod+d exec $menu
+
+# Reload the configuration file
+bindsym $mod+Shift+c reload
+
+# exit sway
+bindsym $mod+Shift+e exec swaynag -t warning -m 'You pressed the exit shortcut. Do you really want to exit sway? This will end your Wayland session.' -B 'Yes, exit sway' 'swaymsg exit'
+
+# Move the currently focused window to the scratchpad
+bindsym $mod+Shift+minus move scratchpad
+
+# Show the next scratchpad window or hide the focused scratchpad window.
+# If there are multiple scratchpad windows, this command cycles through them.
+bindsym $mod+minus scratchpad show
+
+# resize window
+bindsym $mod+r mode "resize"
+
+# resize window (can also use the mouse for that)
+mode "resize" {
+    # left will shrink the containers width
+    # right will grow the containers width
+    # up will shrink the containers height
+    # down will grow the containers height
+    bindsym $left resize shrink width 10px
+    bindsym $down resize grow height 10px
+    bindsym $up resize shrink height 10px
+    bindsym $right resize grow width 10px
+
+    # Ditto, with arrow keys
+    bindsym Left resize shrink width 10px
+    bindsym Down resize grow height 10px
+    bindsym Up resize shrink height 10px
+    bindsym Right resize grow width 10px
+
+    # Return to default mode
+    bindsym Return mode "default"
+    bindsym Escape mode "default"
+    bindsym $mod+r mode "default"
+}
+
+# screenlock
+bindsym $mod+Shift+x exec swaylock
+
+# move workspace to primary display
+
+# screenshots in files
+
+# screenshots in clipboards
+
+# ==================== Workspaces
+
+# switch to workspace with urgent window automatically
+
+# workspace back and forth
+
+# workspaces names
+set $ws1 "1"
+set $ws2 "2"
+set $ws3 "3"
+set $ws4 "4"
+set $ws5 "5"
+set $ws6 "6"
+set $ws7 "7"
+set $ws8 "8"
+set $ws9 "9"
+set $ws10 "10"
+
+# switch to workspace
+bindsym $mod+1 workspace number $ws1
+bindsym $mod+2 workspace number $ws2
+bindsym $mod+3 workspace number $ws3
+bindsym $mod+4 workspace number $ws4
+bindsym $mod+5 workspace number $ws5
+bindsym $mod+6 workspace number $ws6
+bindsym $mod+7 workspace number $ws7
+bindsym $mod+8 workspace number $ws8
+bindsym $mod+9 workspace number $ws9
+bindsym $mod+0 workspace number $ws10
+
+# toggle between last two workspaces
+bindsym $mod+Tab workspace back_and_forth
+
+# move focused container to workspace
+bindsym $mod+Shift+1 move container to workspace number $ws1
+bindsym $mod+Shift+2 move container to workspace number $ws2
+bindsym $mod+Shift+3 move container to workspace number $ws3
+bindsym $mod+Shift+4 move container to workspace number $ws4
+bindsym $mod+Shift+5 move container to workspace number $ws5
+bindsym $mod+Shift+6 move container to workspace number $ws6
+bindsym $mod+Shift+7 move container to workspace number $ws7
+bindsym $mod+Shift+8 move container to workspace number $ws8
+bindsym $mod+Shift+9 move container to workspace number $ws9
+bindsym $mod+Shift+0 move container to workspace number $ws10
+
+# ---------- assign workspaces to monitors
+# use wdisplays instead of arandr
+# You can get the names of your outputs by running: swaymsg -t get_outputs
+
+# assign name to each monitor
+set $monitor1 eDP-1
+set $monitor2 DP-7
+
+# ---------- Setup monitor display layout (arandr)
+output $monitor1 resolution 1920x1200 position 3840 0
+output $monitor2 resolution 1920x1080 position 5760 0
+
+# can specify multiple outputs to a workspace
+workspace $ws1 output $monitor2
+workspace $ws2 output $monitor2
+workspace $ws3 output $monitor1
+workspace $ws4 output $monitor2
+workspace $ws5 output $monitor1
+workspace $ws6 output $monitor2
+workspace $ws7 output $monitor2
+workspace $ws8 output $monitor1
+workspace $ws9 output $monitor1
+workspace $ws10 output $monitor1
+
+# ---------- assign programs to workspaces
+
+# swaymsg -t get_tree
+# This will print a long JSON tree of all windows.
+# Search for the name of your program (e.g., "Chromium") and look for the "app_id" field.
+
+# workspace 1 - coding
+assign [app_id="Vivado"] $ws1
+
+# workspace 2 - coding
+assign [class="com.vscodium.codium"] $ws1
+
+# workspace 3 - email and chat clients
+assign [app_id="org.mozilla.thunderbird_esr"] $ws3
+assign [app_id="pumble-desktop"] $ws3
+assign [app_id="com.ktechpit.whatsie"] $ws3
+
+# workspace 4 - internet browsers
+assign [app_id="org.mozilla.firefox"] $ws4
+assign [app_id="app.zen_browser.zen" ] $ws4
+
+# workspace 5 - files
+assign [app_id="org.kde.dolphin"] $ws5
+
+# workspace 6
+# workspace 7
+# workspace 8
+# workspace 9
+
+# workspace 10
+assign [app_id="spotify"] $ws10
+
+# ==================== Startup / Autolaunch Programs
+
+# This will lock your screen after 300 seconds of inactivity, then turn off your displays after
+# another 300 seconds, and turn your screens back on when resumed. It will also lock your screen
+# before your computer goes to sleep.
+
+exec swayidle -w \
+        timeout 300 'swaylock -f -c 1e1e2e' \
+        timeout 600 'swaymsg "output * power off"' resume 'swaymsg "output * power on"' \
+        before-sleep 'swaylock -f -c 1e1e2e'
+
+# Use pactl to adjust volume in Pipewire
+bindsym XF86AudioRaiseVolume exec --no-startup-id pactl set-sink-volume @DEFAULT_SINK@ +5%
+bindsym XF86AudioLowerVolume exec --no-startup-id pactl set-sink-volume @DEFAULT_SINK@ -5%
+bindsym XF86AudioMute exec --no-startup-id pactl set-sink-mute @DEFAULT_SINK@ toggle
+bindsym XF86AudioMicMute exec --no-startup-id pactl set-source-mute @DEFAULT_SOURCE@ toggle
+
+# use playerctl for media keys in Pipewire
+# bindsym XF86AudioNext exec --no-startup-id playerctl next
+# bindsym XF86AudioPrev exec --no-startup-id playerctl previous
+# bindsym XF86AudioPlay exec --no-startup-id playerctl play-pause
+# bindsym XF86AudioPause exec --no-startup-id playerctl play-pause
+
+# ---------- programs
+# emails and chats
+exec flatpak run org.mozilla.thunderbird_esr
+exec --no-startup-id pumble-desktop
+
+# browsers
+# exec flatpak run org.mozilla.firefox
+exec flatpak run app.zen_browser.zen
+
+# text editors
+exec flatpak run com.vscodium.codium
+
+# others
+exec flatpak run com.ktechpit.whatsie
+exec flatpak run com.spotify.Client
+
+# ---------- scripts
+
+# ==================== Background Wallpaper (swaybg)
+# INFO: Link: https://github.com/orangci/walls-catppuccin-mocha.git
+
+# Set a different wallpaper for each monitor
+# exec swaybg -o DP-7 -i ~/wallpapers-catppuccin/bunnies-road.png -m fill
+# exec swaybg -o eDP-1 -i ~/wallpapers-catppuccin/cabin-3.png -m fill
+
+# ==================== Window Outlines
+# set gap# set gaps
+gaps inner 8
+gaps outer 2
+
+# only enable gaps on a workspace when there is at least one container
+smart_gaps off
+
+# move window title to center
+title_align center
+
+# enable window icons for all windows
+
+# enable window icons for all windows with extra horizontal padding
+
+# smart borders
+smart_borders off
+
+# enable title bar + 3px border on all new tiling windows
+default_border normal 3
+
+# also show title bar + 3px border on floating windows
+default_floating_border normal 3
+
+hide_edge_borders none
+
+# Add vertical padding inside the title bar (default is 4)
+titlebar_padding 6 4
+
+# Show application icons in title bars (Sway 1.9+)
+for_window [app_id="^.*"] title_format "  %title"
+
+# ==================== Fonts
+# Set the font for all window titles
+font pango:CaskaydiaCove Nerd Font Mono Bold 10
+# font pango:FiraCode Nerd Font Mono 10
+# font pango:JetBrainsMonoNL Nerd Font Mono 10
+
+# ==================== Colorschemes
+# transparency colors
+# Link: https://gist.github.com/lopspower/03fb1cc0ac9f32ef38f4
+
+# set $transpareny_100    #ff
+# set $transpareny_90     #e6
+# set $transpareny_80     #cc
+# set $transpareny_70     #b3
+# set $transpareny_60     #99
+# set $transpareny_50     #80
+# set $transpareny_40     #66
+# set $transpareny_30     #4d
+# set $transpareny_20     #33
+# set $transpareny_10     #1a
+# set $transpareny_0      #00
+
+# Catppuccin Mocha
+set $rosewater #f5e0dc
+set $flamingo  #f2cdcd
+set $pink      #f5c2e7
+set $mauve     #cba6f7
+set $red       #f38ba8
+set $maroon    #eba0ac
+set $peach     #fab387
+set $yellow    #f9e2af
+set $green     #a6e3a1
+set $teal      #94e2d5
+set $sky       #89dceb
+set $sapphire  #74c7ec
+set $blue      #89b4fa
+set $lavender  #b4befe
+set $text      #cdd6f4
+set $subtext1  #bac2de
+set $subtext0  #a6adc8
+set $overlay2  #9399b2
+set $overlay1  #7f849c
+set $overlay0  #6c7086
+set $surface2  #585b70
+set $surface1  #45475a
+set $surface0  #313244
+set $base      #1e1e2e
+set $mantle    #181825
+set $crust     #11111b
+
+# target                 title     bg        text      indicator  border
+# client.focused           $sapphire $sapphire $base     $rosewater $sapphire
+client.focused           $lavender $lavender $base     $rosewater $lavender
+client.focused_inactive  $overlay0 $base     $text     $rosewater $overlay0
+client.unfocused         $overlay0 $base     $text     $rosewater $overlay0
+client.urgent            $peach    $base     $peach    $overlay0  $peach
+client.placeholder       $overlay0 $base     $text     $overlay0  $overlay0
+client.background        $base
+
+
+
+# look for configuration files in
+include '$(/usr/libexec/sway/layered-include "/usr/share/sway/config.d/*.conf" "/etc/sway/config.d/*.conf" "${XDG_CONFIG_HOME:-$HOME/.config}/sway/config.d/*.conf")'

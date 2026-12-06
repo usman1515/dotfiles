@@ -1,0 +1,385 @@
+/* Catppuccin Mocha Palette */
+/* @define-color rosewater #f5e0dc; */
+/* @define-color flamingo #f2cdcd; */
+/* @define-color pink #f5c2e7; */
+/* @define-color mauve #cba6f7; */
+/* @define-color red #f38ba8; */
+/* @define-color maroon #eba0ac; */
+/* @define-color peach #fab387; */
+/* @define-color yellow #f9e2af; */
+/* @define-color green #a6e3a1; */
+/* @define-color teal #94e2d5; */
+/* @define-color sky #89dceb; */
+/* @define-color sapphire #74c7ec; */
+/* @define-color blue #89b4fa; */
+/* @define-color lavender #b4befe; */
+/* @define-color text #cdd6f4; */
+/* @define-color subtext1 #bac2de; */
+/* @define-color subtext0 #a6adc8; */
+/* @define-color overlay2 #9399b2; */
+/* @define-color overlay1 #7f849c; */
+/* @define-color overlay0 #6c7086; */
+/* @define-color surface2 #585b70; */
+/* @define-color surface1 #45475a; */
+/* @define-color surface0 #313244; */
+/* @define-color base #1e1e2e; */
+/* @define-color mantle #181825; */
+/* @define-color crust #11111b; */
+
+@define-color rosewater #f2d5cf;
+@define-color flamingo #eebebe;
+@define-color pink #f4b8e4;
+@define-color mauve #ca9ee6;
+@define-color red #e78284;
+@define-color maroon #ea999c;
+@define-color peach #ef9f76;
+@define-color yellow #e5c890;
+@define-color green #a6d189;
+@define-color teal #81c8be;
+@define-color sky #99d1db;
+@define-color sapphire #85c1dc;
+@define-color blue #8caaee;
+@define-color lavender #babbf1;
+@define-color text #c6d0f5;
+@define-color subtext1 #b5bfe2;
+@define-color subtext0 #a5adce;
+@define-color overlay2 #949cbb;
+@define-color overlay1 #838ba7;
+@define-color overlay0 #737994;
+@define-color surface2 #626880;
+@define-color surface1 #51576d;
+@define-color surface0 #414559;
+@define-color base #303446;
+@define-color mantle #292c3c;
+@define-color crust #232634;
+@define-color black #000000;
+
+* {
+    font-family: 'Noto Sans Mono', 'Noto Sans Mono', 'Font Awesome 7 Free', 'Font Awesome 7 Brands', monospace;
+    /* font-family: 'JetBrainsMonoNL Nerd Font Mono', 'Noto Sans Mono', 'Font Awesome 7 Free', 'Font Awesome 7 Brands', monospace; */
+    /* font-family: 'CaskaydiaCove Nerd Font Mono', 'Noto Sans Mono', 'Font Awesome 7 Free', 'Font Awesome 7 Brands', monospace; */
+    /* font-family: 'FiraCode Nerd Font Mono', 'Noto Sans Mono', 'Font Awesome 7 Free', 'Font Awesome 7 Brands', monospace; */
+    font-size: 13px;
+    font-weight: 500;
+}
+
+window#waybar {
+    background-color: rgba(30, 30, 46, 0.9);
+    border-bottom: 2px solid @surface0;
+    color: @text;
+    transition-property: background-color;
+    transition-duration: .5s;
+}
+
+window#waybar.hidden {
+    opacity: 0.2;
+}
+
+window#waybar.termite {
+    background-color: @surface0;
+}
+
+window#waybar.chromium {
+    background-color: @crust;
+    border: none;
+}
+
+button {
+    box-shadow: inset 0 -2px transparent;
+    border: none;
+    border-radius: 0;
+}
+
+button:hover {
+    background: inherit;
+    box-shadow: inset 0 -2px @lavender;
+}
+
+#workspaces button {
+    padding: 0 6px;
+    background-color: transparent;
+    color: @subtext0;
+}
+
+#workspaces button:hover {
+    background: @surface0;
+    color: @text;
+}
+
+#workspaces button.focused,
+#workspaces button.active {
+    background-color: @blue;
+    color: @black;
+    box-shadow: inset 0 -2px @blue;
+}
+
+#workspaces button.urgent {
+    background-color: @red;
+    color: @crust;
+}
+
+#mode {
+    background-color: @mauve;
+    color: @crust;
+    box-shadow: inset 0 -2px @lavender;
+}
+
+#clock,
+#battery,
+#cpu,
+#memory,
+#disk,
+#temperature,
+#backlight,
+#network,
+#pulseaudio,
+#wireplumber,
+#custom-media,
+#tray,
+#mode,
+#idle_inhibitor,
+#scratchpad,
+#power-profiles-daemon,
+#mpd {
+    padding: 0 10px;
+    margin: 3px 2px;
+    border-radius: 6px;
+    background-color: @surface0;
+    color: @text;
+}
+
+#window,
+#workspaces {
+    margin: 0 4px;
+}
+
+.modules-left > widget:first-child > #workspaces {
+    margin-left: 0;
+}
+
+.modules-right > widget:last-child > #workspaces {
+    margin-right: 0;
+}
+
+#clock {
+    color: @lavender;
+    font-weight: bold;
+}
+
+#battery {
+    color: @green;
+}
+
+#battery.charging,
+#battery.plugged {
+    background-color: @green;
+    color: @crust;
+}
+
+@keyframes blink {
+    to {
+        background-color: @surface0;
+        color: @red;
+    }
+}
+
+#battery.critical:not(.charging) {
+    background-color: @red;
+    color: @crust;
+    animation-name: blink;
+    animation-duration: 0.5s;
+    animation-timing-function: steps(12);
+    animation-iteration-count: infinite;
+    animation-direction: alternate;
+}
+
+#power-profiles-daemon {
+    padding-right: 12px;
+}
+
+#power-profiles-daemon.performance {
+    background-color: @red;
+    color: @crust;
+}
+
+#power-profiles-daemon.balanced {
+    color: @blue;
+}
+
+#power-profiles-daemon.power-saver {
+    color: @green;
+}
+
+label:focus {
+    background-color: @crust;
+}
+
+#cpu {
+    color: @green;
+}
+
+#memory {
+    color: @mauve;
+}
+
+#disk {
+    color: @peach;
+}
+
+#backlight {
+    color: @yellow;
+}
+
+#network {
+    color: @sapphire;
+}
+
+#network.disconnected {
+    background-color: @red;
+    color: @crust;
+}
+
+#pulseaudio {
+    color: @blue;
+}
+
+#pulseaudio:hover {
+    background-color: @surface1;
+}
+
+#pulseaudio.muted {
+    color: @overlay0;
+}
+
+#wireplumber {
+    color: @blue;
+}
+
+#wireplumber.muted {
+    background-color: @red;
+    color: @crust;
+}
+
+#custom-media {
+    color: @teal;
+    min-width: 100px;
+}
+
+#custom-media.custom-spotify {
+    color: @green;
+}
+
+#custom-media.custom-vlc {
+    color: @peach;
+}
+
+#temperature {
+    color: @peach;
+}
+
+#temperature.critical {
+    background-color: @red;
+    color: @crust;
+}
+
+#tray {
+    background-color: @surface0;
+}
+
+#tray > .passive {
+    -gtk-icon-effect: dim;
+}
+
+#tray > .needs-attention {
+    -gtk-icon-effect: highlight;
+    background-color: @red;
+}
+
+#idle_inhibitor {
+    color: @subtext0;
+}
+
+#idle_inhibitor.activated {
+    background-color: @peach;
+    color: @crust;
+}
+
+#mpd {
+    color: @teal;
+}
+
+#mpd.disconnected {
+    background-color: @red;
+    color: @crust;
+}
+
+#mpd.stopped {
+    color: @overlay0;
+}
+
+#mpd.paused {
+    color: @yellow;
+}
+
+#language {
+    background-color: @surface0;
+    color: @sky;
+    padding: 0 8px;
+    margin: 3px 2px;
+    border-radius: 6px;
+    min-width: 16px;
+}
+
+#keyboard-state {
+    background-color: @surface0;
+    color: @teal;
+    padding: 0 4px;
+    margin: 3px 2px;
+    border-radius: 6px;
+    min-width: 16px;
+}
+
+#keyboard-state > label {
+    padding: 0 5px;
+}
+
+#keyboard-state > label.locked {
+    background-color: @surface1;
+    color: @yellow;
+    border-radius: 4px;
+}
+
+#scratchpad {
+    color: @flamingo;
+}
+
+#scratchpad.empty {
+    background-color: transparent;
+}
+
+#privacy {
+    padding: 0;
+}
+
+#privacy-item {
+    padding: 0 6px;
+    margin: 3px 2px;
+    border-radius: 6px;
+    color: @crust;
+}
+
+#privacy-item.screenshare {
+    background-color: @peach;
+}
+
+#privacy-item.audio-in {
+    background-color: @green;
+}
+
+#privacy-item.audio-out {
+    background-color: @blue;
+}
+
+#privacy-item.location {
+    background-color: @sky;
+}

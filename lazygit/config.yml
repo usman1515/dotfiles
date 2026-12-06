@@ -1,0 +1,111 @@
+git:
+  # Side-by-side diffs with syntax highlighting
+  diffRenderers:
+    - command: delta --dark --paging=never --side-by-side
+
+  # Commit history
+  log:
+    showGraph: always
+    showWholeGraph: true
+    # order: topo-order
+    order: default
+
+  # Git synchronization
+  autoFetch: true
+  autoRefresh: true
+  fetchAll: true
+
+  # Commit message settings
+  commit:
+    autoWrapCommitMessage: true
+    autoWrapWidth: 100
+
+  # Branches considered main branches
+  mainBranches:
+    - main
+    - master
+
+  # Faster status/diff on large repos
+  pagers:
+    - colorArg: always
+      pager: delta --dark --paging=never --side-by-side
+
+gui:
+  # Panel organization
+  sidePanels:
+    - [status]
+    - [files]
+    - [branches, remotes, tags]
+    - [commits, reflog]
+    - [stash]
+
+  # Left panel width
+  sidePanelWidth: 0.25
+
+  # Show all-branches history in Status panel
+  statusPanelView: allBranchesLog
+
+  # Diff settings
+  # splitDiff: always
+  wrapLinesInDiffView: false
+  useHunkModeInDiffView: true
+  splitDiff: auto
+  showListFooter: true
+
+  # Commit graph & metadata
+  commitGraphStyle: detailed
+  commitHashLength: 8
+  showBranchCommitHash: true
+  showDivergenceFromBaseBranch: arrowAndNumber
+  showIcons: true
+  nerdFontsVersion: "3"
+
+  # interface & tmux/kitty friendliness
+  border: rounded
+  showPanelJumps: true
+  showBottomLine: true
+  showCommandLog: true
+  showFileTree: true
+  mouseEvents: true
+
+  # Catppuccin Mocha Blue theme
+  # LINK: https://github.com/catppuccin/lazygit/tree/main/themes
+  theme:
+    branchColorPatterns:
+      '^(main|master)$': '#89b4fa'
+
+      '^1': '#f38ba8'  # Red / Pink
+      '^2': '#fab387'  # Peach
+      '^3': '#f9e2af'  # Yellow
+      '^4': '#a6e3a1'  # Green
+      '^5': '#94e2d5'  # Teal
+      '^6': '#89b4fa'  # Blue
+      '^7': '#cba6f7'  # Mauve
+      '^8': '#f5c2e7'  # Pink
+      '^9': '#b4befe'  # Lavender
+
+    activeBorderColor:
+      - '#89b4fa'
+      - bold
+    inactiveBorderColor:
+      - '#a6adc8'
+    searchingActiveBorderColor:
+      - '#f9e2af'
+    optionsTextColor:
+      - '#89b4fa'
+    selectedLineBgColor:
+      - '#313244'
+    inactiveViewSelectedLineBgColor:
+      - '#6c7086'
+    cherryPickedCommitFgColor:
+      - '#89b4fa'
+    cherryPickedCommitBgColor:
+      - '#45475a'
+    markedBaseCommitFgColor:
+      - '#89b4fa'
+    markedBaseCommitBgColor:
+      - '#f9e2af'
+    unstagedChangesColor:
+      - '#f38ba8'
+    defaultFgColor:
+      - '#cdd6f4'

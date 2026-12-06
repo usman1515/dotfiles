@@ -1,0 +1,45 @@
+[global]
+    ### 1. Position: Bottom-right corner
+    ### origin = bottom-right
+    origin = top-right
+    offset = (40, 50)
+    width = 340
+    height = (0, 250)
+
+    ### 2. Custom Nerd Font
+    ### font = JetBrainsMono Nerd Font 10
+    font = CaskaydiaCove Nerd Font Mono
+    format = "<b>%a</b>\n%s\n%b"
+
+    ### 3. Application Icons (Thunderbird, Slack, etc.)
+    icon_position = left
+    min_icon_size = 32
+    max_icon_size = 50
+    enable_recursive_icon_lookup = true
+    icon_theme = "Adwaita, breeze, hicolor"
+
+    ### 4. Catppuccin Mocha Framing & Progress Bar
+    frame_width = 2
+    corner_radius = 10
+    padding = 20
+    horizontal_padding = 20
+
+### LINK: https://github.com/catppuccin/dunst/blob/main/themes/mocha.conf
+### Catppuccin Mocha Colors
+[global]
+frame_color = "#89b4fa"
+separator_color= frame
+highlight = "#89b4fa"
+
+[urgency_low]
+background = "#1e1e2e"
+foreground = "#cdd6f4"
+
+[urgency_normal]
+background = "#1e1e2e"
+foreground = "#cdd6f4"
+
+[urgency_critical]
+background = "#1e1e2e"
+foreground = "#cdd6f4"
+frame_color = "#fab387"
