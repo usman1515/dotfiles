@@ -140,15 +140,15 @@ vim.lsp.config('rust_analyzer', {
 })
 
 -- "svlangserver" - SystemVerilog / Verilog / UVM
-vim.lsp.config('svlangserver', {
-    filetypes = { "systemverilog", "verilog" },
-    settings = {
-        systemverilog = {
-            includeIndexing = { "**/*.{sv,svh,v,vh}" },
-            excludeIndexing = { "test/**/*.sv*" },
-        },
-    },
-})
+-- vim.lsp.config('svlangserver', {
+--     filetypes = { "systemverilog", "verilog" },
+--     settings = {
+--         systemverilog = {
+--             includeIndexing = { "**/*.{sv,svh,v,vh}" },
+--             excludeIndexing = { "test/**/*.sv*" },
+--         },
+--     },
+-- })
 
 -- "texlab" - full LaTeX LSP (completions, go-to-def, formatting)
 vim.lsp.config('texlab', {
@@ -167,15 +167,25 @@ vim.lsp.config('texlab', {
 -- "tinymist" - Typst LSP
 vim.lsp.config('tinymist', {
     settings = {
-        exportPdf = "onSave",   -- export PDF on save
+        exportPdf = "onSave",
         outputPath = "$dir/$name",
+        formatterMode = "typstyle",
+        formatterPrintWidth = 100, -- match your textwidth
+        formatterProseWrap = true,
     },
+})
+
+-- "verible" - SystemVerilog / Verilog / UVM
+vim.lsp.config('verible', {
+    cmd = { "verible-verilog-ls", "--rules_config_search" },
+    filetypes = { "systemverilog", "verilog" },
+    root_markers = { "verible.filelist", ".git" },
 })
 
 -- "vhdl_ls" - VHDL
 vim.lsp.config('vhdl_ls', {
     cmd = { "vhdl_ls" },
-    filetypes = { "vhd", "vhdl" },
+    filetypes = { "vhdl" },
 })
 
 -- "dockerls" - Dockerfile LSP
@@ -217,6 +227,7 @@ vim.lsp.enable({
     "svlangserver",
     -- "texlab",
     "tinymist",
+    "verible",
     "vhdl_ls",
     -- "yamlls",
 })
